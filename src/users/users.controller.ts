@@ -4,11 +4,14 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   Patch,
   Post,
   Query,
 } from '@nestjs/common';
 
+import { CreateUserDto } from './dto/create-user.dto';
+import { UpdateUserDto } from './dto/upadte-user-dto';
 import { UsersService } from './users.service';
 
 @Controller('users')
@@ -36,37 +39,29 @@ export class UsersController {
   }
 
   @Get(':id') // GET /users/:id
-  findOne(@Param('id') id: string) {
-    return this.userService.findOne(+id);
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.userService.findOne(id);
   }
 
   @Post() //POST /users
   create(
     @Body()
-    user: {
-      name: string;
-      email: string;
-      role: 'BIGSUNG' | 'LARGESUNG' | 'SUNG' | 'ADMIN' | 'SUPERADMIN';
-    },
+    createUserDto: CreateUserDto,
   ) {
-    return this.userService.create(user);
+    return this.userService.create(createUserDto);
   }
 
   @Patch(':id') // PATCH /users/:id
   update(
-    @Param('id') id: string,
+    @Param('id', ParseIntPipe) id: number,
     @Body()
-    userUpdate: {
-      name?: string;
-      email?: string;
-      role?: 'BIGSUNG' | 'LARGESUNG' | 'SUNG' | 'ADMIN' | 'SUPERADMIN';
-    },
+    updateUserDto: UpdateUserDto,
   ) {
-    return this.userService.update(+id, userUpdate);
+    return this.userService.update(id, updateUserDto);
   }
 
   @Delete(':id') // DELETE /users/:id
-  delete(@Param('id') id: string) {
-    return this.userService.delete(+id);
+  delete(@Param('id', ParseIntPipe) id: number) {
+    return this.userService.delete(id);
   }
 }
